@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tienda 3A — Clientes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="icon" type="image/svg+xml" href="img/favicon-3a.svg">
+  <link rel="alternate icon" type="image/x-icon" href="img/favicon-3a.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container row between center">
+      <a class="brand" href="index.html"><img class="logo" src="img/logo-3a.svg" alt="3A"> Abarrotes</a>
+      <nav class="nav">
+        <a href="index.html">Inicio</a>
+        <a href="clientes.html" class="active">Clientes</a>
+        <a href="ubicacion.html">Ubicación</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top:18px">
+    <h1>Cuenta de cliente 3A</h1>
+
+    <section id="stepIntro" class="prod-card" style="padding:16px; margin-top:10px">
+      <h2 style="margin-top:0">¿Eres nuevo cliente?</h2>
+      <div class="row" style="gap:24px; margin:10px 0 14px">
+        <label style="display:flex; align-items:center; gap:8px"><input type="radio" name="nuevo" value="si" checked> Sí</label>
+        <label style="display:flex; align-items:center; gap:8px"><input type="radio" name="nuevo" value="no"> No</label>
+      </div>
+      <button id="btnContinuar" class="btn primary">Continuar</button>
+    </section>
+
+    <section id="stepRegistro" class="prod-card" style="padding:16px; margin-top:14px; display:none">
+      <h2 style="margin-top:0">Registro de nuevo cliente</h2>
+      <form id="formRegistro" class="grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:14px">
+        <div>
+          <label>Fecha de nacimiento</label>
+          <input type="date" name="fecha" required class="input3a">
+        </div>
+        <div>
+          <label>Nombres</label>
+          <input type="text" name="nombres" placeholder="Tus nombres" required class="input3a">
+        </div>
+        <div>
+          <label>Apellidos</label>
+          <input type="text" name="apellidos" placeholder="Tus apellidos" required class="input3a">
+        </div>
+        <div>
+          <label>Correo electrónico</label>
+          <input type="email" name="email" placeholder="tucorreo@ejemplo.com" required class="input3a">
+        </div>
+        <div>
+          <label>Nombre de usuario</label>
+          <input type="text" name="usuario" placeholder="usuario3a" required class="input3a">
+        </div>
+        <div>
+          <label>Contraseña</label>
+          <input type="password" name="password" placeholder="••••••••" required class="input3a">
+        </div>
+        <div>
+          <label>Género</label>
+          <select name="genero" class="input3a" required>
+            <option value="" selected disabled>Seleccionar…</option>
+            <option>Femenino</option>
+            <option>Masculino</option>
+            <option>Otro</option>
+            <option>Prefiero no decirlo</option>
+          </select>
+        </div>
+        <div>
+          <label>Lugar de nacimiento</label>
+          <input type="text" name="lugar" placeholder="Ciudad / País" required class="input3a">
+        </div>
+        <div style="grid-column: 1/-1; display:flex; gap:10px; margin-top:6px">
+          <button type="submit" class="btn primary">Crear cuenta</button>
+          <a class="btn" href="clientes.html">Cancelar</a>
+        </div>
+      </form>
+      <p id="msgRegistro" class="muted" style="margin-top:8px"></p>
+    </section>
+
+    <section id="stepLogin" class="prod-card" style="padding:16px; margin-top:14px; display:none">
+      <h2 style="margin-top:0">Ingresar a mi cuenta 3A</h2>
+      <form id="formLogin" class="grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:14px">
+        <div>
+          <label>Nombre de usuario</label>
+          <input type="text" name="usuario" placeholder="usuario3a" required class="input3a">
+        </div>
+        <div>
+          <label>Contraseña</label>
+          <input type="password" name="password" placeholder="••••••••" required class="input3a">
+        </div>
+        <div style="grid-column: 1/-1; display:flex; align-items:center; gap:10px">
+          <label style="display:flex; align-items:center; gap:8px"><input type="checkbox" name="recordar"> Recordar contraseña</label>
+        </div>
+        <div style="grid-column: 1/-1; display:flex; gap:10px">
+          <button type="submit" class="btn primary">Ingresar</button>
+          <a class="btn" href="clientes.html">Cancelar</a>
+        </div>
+      </form>
+      <p id="msgLogin" class="muted" style="margin-top:8px"></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container row between start">
+      <div>
+        <div class="brand"><img class="logo" src="img/logo-3a.svg" alt="3A"> Abarrotes</div>
+        <p class="muted">Gestiona tu cuenta con seguridad.</p>
+      </div>
+      <div class="muted">
+        <div>© <span id="year"></span> Tienda 3A</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script src="assets/js/clientes.js"></script>
+</body>
+</html>

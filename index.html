@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tienda 3A — Inicio</title>
+  <meta name="description" content="Tienda 3A: productos de abarrotes, lácteos, menestras, snacks y más." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container row between center">
+      <a class="brand" href="index.html"><span class="brand-badge">3A</span> Abarrotes</a>
+      <nav class="nav">
+        <a href="index.html" class="active">Inicio</a>
+        <a href="catalogo.html" class="hide">Catálogo</a>
+        <a href="ubicacion.html" class="hide">Ubicación</a>
+        <a href="clientes.html" class="hide">Clientes</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO / CAROUSEL OFERTAS -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-head row between center">
+        <div>
+          <h1>Bienvenido a <span class="accent">Tienda 3A</span></h1>
+          <p class="muted">Ofertas que te sorprenden todos los días. Calidad y buenos precios.</p>
+        </div>
+        <div class="search-wrap">
+          <input id="searchInput" type="search" placeholder="Buscar producto..." aria-label="Buscar producto" />
+        </div>
+      </div>
+
+      <div class="carousel" id="ofertasCarousel" aria-label="Carrusel de ofertas (automático)">
+        <div class="slides" id="ofertasSlides">
+          <!-- Se llena desde script.js con 6 imágenes de oferta -->
+        </div>
+        <button class="cbtn left" id="prevOf">‹</button>
+        <button class="cbtn right" id="nextOf">›</button>
+        <div class="dots" id="ofertasDots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORÍAS -->
+  <section class="container categories">
+    <h2>Categorías</h2>
+    <div id="chipContainer" class="chips"></div>
+  </section>
+
+  <!-- LISTADO / CATÁLOGO -->
+  <section class="container">
+    <div class="row between center mb-12">
+      <h2 id="tituloListado">Todos los productos</h2>
+      <div class="view-toggle">
+        <button id="viewGrid" class="is-active" title="Cuadrícula">▦</button>
+        <button id="viewRows" title="Lista">☰</button>
+      </div>
+    </div>
+
+    <div id="productosGrid" class="grid"></div>
+    <p id="noResults" class="muted center" style="display:none">No encontramos resultados… prueba con otra búsqueda o categoría.</p>
+  </section>
+
+  <footer class="footer">
+    <div class="container row between start">
+      <div>
+        <div class="brand"><span class="brand-badge">3A</span> Abarrotes</div>
+        <p class="muted">Calidad, confianza y precios justos.</p>
+      </div>
+      <div class="muted">
+        <div>IGV aplicado: 18%</div>
+        <div>© <span id="year"></span> Tienda 3A</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>window.__IGV = 0.18;</script>
+  <script src="assets/js/productos.js"></script>
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

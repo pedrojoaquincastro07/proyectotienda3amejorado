@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tienda 3A — Producto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container row between center">
+      <a class="brand" href="index.html"><span class="brand-badge">3A</span> Abarrotes</a>
+      <nav class="nav">
+        <a href="index.html">Inicio</a>
+        <a href="#" class="active">Producto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container prod-container">
+    <div id="prodView" class="prod-view">
+      <!-- cargado por producto.js -->
+    </div>
+
+    <section class="similar">
+      <div class="row between center">
+        <h2>Productos similares y ofertas</h2>
+        <div class="controls">
+          <button id="simPrev" class="cbtn sm">&larr;</button>
+          <button id="simNext" class="cbtn sm">&rarr;</button>
+        </div>
+      </div>
+      <div id="simTrack" class="sim-track">
+        <!-- hasta 10 elementos -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container row between start">
+      <div>
+        <div class="brand"><span class="brand-badge">3A</span> Abarrotes</div>
+        <p class="muted">Gracias por tu compra.</p>
+      </div>
+      <div class="muted">
+        <div>IGV aplicado: 18%</div>
+        <div>© <span id="year"></span> Tienda 3A</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>window.__IGV = 0.18;</script>
+  <script src="assets/js/productos.js"></script>
+  <script src="assets/js/producto.js"></script>
+</body>
+</html>
