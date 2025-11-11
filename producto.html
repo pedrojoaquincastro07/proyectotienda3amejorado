@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tienda 3A — Producto</title>
+  <link rel="icon" type="image/svg+xml" href="img/logo-3a.jpeg">
+  <link rel="alternate icon" type="image/x-icon" href="img/favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -11,14 +13,15 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="container row between center">
-      <a class="brand" href="index.html"><span class="brand-badge">3A</span> Abarrotes</a>
-      <nav class="nav">
-        <a href="index.html">Inicio</a>
-        <a href="#" class="active">Producto</a>
-      </nav>
-    </div>
-  </header>
+  <div class="container row between center">
+    <a class="brand row center" href="index.html" style="gap: 12px; text-decoration: none; align-items: center;">
+      <img class="logo" src="img/logo-3a.jpeg" alt="Logo 3A" style="height:36px; margin-right:8px;"> Tiendas 3A</a>
+    <nav class="nav">
+      <a href="index.html">Inicio</a>
+      <a href="#" class="active">Producto</a>
+    </nav>
+  </div>
+</header>
 
   <main class="container prod-container">
     <div id="prodView" class="prod-view">
@@ -39,18 +42,26 @@
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container row between start">
+<footer class="footer">
+  <div class="container row between center" style="padding: 24px 0; flex-wrap: wrap; gap: 16px;">
+    <a href="index.html">
+    <!-- LADO IZQUIERDO -->
+    <div class="row center" style="gap: 12px;">
+      <img class="logo" src="img/logo-3a.jpeg" alt="Logo 3A" style="height:36px; margin-right:8px;"></a>
       <div>
-        <div class="brand"><span class="brand-badge">3A</span> Abarrotes</div>
-        <p class="muted">Gracias por tu compra.</p>
-      </div>
-      <div class="muted">
-        <div>IGV aplicado: 18%</div>
-        <div>© <span id="year"></span> Tienda 3A</div>
+        <div class="brand" style="font-weight: 700; font-size: 1.1rem;">
+          Tiendas 3A
+        </div>
       </div>
     </div>
-  </footer>
+
+    <!-- LADO DERECHO -->
+    <div class="muted" style="text-align: right; font-size: 0.9rem;">
+      <div>IGV aplicado: 18%</div>
+      <div>© <span id="year"></span> Tienda 3A</div>
+    </div>
+  </div>
+</footer>
 
   <script>window.__IGV = 0.18;</script>
   <script src="assets/js/productos.js"></script>

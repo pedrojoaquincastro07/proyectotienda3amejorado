@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tienda 3A — Inicio</title>
+  <link rel="icon" type="image/svg+xml" href="img/logo-3a.jpeg">
+  <link rel="alternate icon" type="image/x-icon" href="img/favicon.ico">
   <meta name="description" content="Tienda 3A: productos de abarrotes, lácteos, menestras, snacks y más." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,12 +15,12 @@
 <body>
   <header class="topbar">
     <div class="container row between center">
-      <a class="brand" href="index.html"><span class="brand-badge">3A</span> Abarrotes</a>
+     <a class="brand" href="index.html">
+  <img class="logo" src="img/logo-3a.jpeg" alt="Logo 3A" style="height:36px; margin-right:8px;"> Tiendas 3A</a>
       <nav class="nav">
         <a href="index.html" class="active">Inicio</a>
-        <a href="catalogo.html" class="hide">Catálogo</a>
-        <a href="ubicacion.html" class="hide">Ubicación</a>
-        <a href="clientes.html" class="hide">Clientes</a>
+        <a href="ubicacion.html" class="active">Ubicación</a>
+        <a href="clientes.html" class="active">Clientes</a>
       </nav>
     </div>
   </header>
@@ -28,7 +30,7 @@
     <div class="container">
       <div class="hero-head row between center">
         <div>
-          <h1>Bienvenido a <span class="accent">Tienda 3A</span></h1>
+          <h1>Bienvenido a <span style="color:#60a5fa; font-weight:700;">Tienda 3A</span></h1>
           <p class="muted">Ofertas que te sorprenden todos los días. Calidad y buenos precios.</p>
         </div>
         <div class="search-wrap">
@@ -36,13 +38,23 @@
         </div>
       </div>
 
-      <div class="carousel" id="ofertasCarousel" aria-label="Carrusel de ofertas (automático)">
-        <div class="slides" id="ofertasSlides">
-          <!-- Se llena desde script.js con 6 imágenes de oferta -->
-        </div>
-        <button class="cbtn left" id="prevOf">‹</button>
-        <button class="cbtn right" id="nextOf">›</button>
-        <div class="dots" id="ofertasDots"></div>
+<!-- CARRUSEL AUTOMÁTICO - 6 OFERTAS .JPG -->
+<div class="carousel" id="carousel">
+  <div class="slides" id="ofertasSlides">
+    <div class="slide"><img src="img/oferta1.jpg" alt="Oferta 1"></div>
+    <div class="slide"><img src="img/oferta2.jpg" alt="Oferta 2"></div>
+    <div class="slide"><img src="img/oferta3.jpg" alt="Oferta 3"></div>
+    <div class="slide"><img src="img/oferta4.jpg" alt="Oferta 4"></div>
+    <div class="slide"><img src="img/oferta5.jpg" alt="Oferta 5"></div>
+    <div class="slide"><img src="img/oferta6.jpg" alt="Oferta 6"></div>
+  </div>
+
+
+
+
+  <div class="dots" id="ofertasDots"></div>
+</div>
+
       </div>
     </div>
   </section>
@@ -70,7 +82,7 @@
   <footer class="footer">
     <div class="container row between start">
       <div>
-        <div class="brand"><span class="brand-badge">3A</span> Abarrotes</div>
+        <div class="brand"><span class="brand-badge">3A</span> Tiendas 3A</div>
         <p class="muted">Calidad, confianza y precios justos.</p>
       </div>
       <div class="muted">

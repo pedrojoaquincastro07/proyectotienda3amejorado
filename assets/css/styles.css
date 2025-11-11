@@ -1,22 +1,33 @@
-/* ======= Tienda 3A — Estilos (Tema Claro) ======= */
 :root{
-  --bg: #f6f9ff;
+  --bg: #fff7f1;             /* Fondo muy suave con sensación cálida */
   --bg-soft: #ffffff;
   --card: #ffffff;
-  --muted: #64748b;
-  --text: #0f172a;
-  --primary: #3b82f6;
-  --primary-2: #0ea5e9;
-  --accent: #16a34a;
+  --muted: #6b7280;
+  --text: #003B8E;           /* Texto principal azul para identidad */
+  
+  /* ==== COLORES CORPORATIVOS 3A ==== */
+  --primary: #F56300;        /* Naranja del logo */
+  --primary-2: #003B8E;      /* Azul del logo */
+  --accent: #F56300;         /* Acento igual que el naranja */
+
   --danger: #ef4444;
-  --border: #e5e7eb;
-  --shadow: 0 10px 30px rgba(15, 23, 42, .08);
+  --border: #ffb17c;         /* Borde con variante del naranja */
+  --shadow: 0 10px 30px rgba(245, 99, 0, .22);
 }
 
 *{ box-sizing:border-box }
-html,body{ margin:0; padding:0; font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,"Noto Sans",sans-serif; color:var(--text); background:
-radial-gradient(1200px 600px at 20% -10%, rgba(59,130,246,.08) 0%, transparent 60%),
-linear-gradient(180deg,#f8fbff 0%, #f6f9ff 100%); }
+/* ==== FONDO CORPORATIVO 3A (Naranja + Azul suave) ==== */
+html, body {
+  margin:0; padding:0;
+  font-family:"Poppins", system-ui;
+  color:var(--text);
+
+  background:
+    radial-gradient(1200px 700px at 20% -10%, rgba(255, 102, 0, 0.25) 0%, transparent 60%),
+    radial-gradient(1000px 600px at 100% 20%, rgba(0, 59, 142, 0.18) 0%, transparent 70%),
+    linear-gradient(180deg, #fff4ed 0%, #ffe7d3 100%);
+}
+
 
 .container{ width:min(1200px, 92%); margin-inline:auto; }
 .row{ display:flex; gap:16px; }
@@ -43,9 +54,70 @@ linear-gradient(180deg,#f8fbff 0%, #f6f9ff 100%); }
 
 .carousel{ position:relative; overflow:hidden; border-radius:20px; margin-top:16px; background:linear-gradient(180deg, #f1f5ff, #eaf2ff); border:1px solid var(--border) }
 .slides{ display:flex; transition:transform .6s ease; }
-.slide{ min-width:100%; height:320px; position:relative; }
-.slide img{ width:100%; height:100%; object-fit:cover; display:block; filter:saturate(1.02) contrast(1.01) }
-.slide .caption{ position:absolute; left:24px; bottom:20px; background:rgba(255,255,255,.85); padding:10px 14px; border-radius:12px; backdrop-filter: blur(4px); font-weight:600; border:1px solid var(--border) }
+/* === CARRUSEL: IMÁGENES COMPLETAS SIN ZOOM === */
+.slide {
+    min-width: 100%;
+    height: 320px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #f1f5ff, #eaf2ff);
+    border-radius: 20px;
+    overflow: hidden;
+}
+.slide {
+  min-width: 100%;
+  height: 380px; /* AUMENTADO */
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f1f5ff, #eaf2ff);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain !important; /* MUESTRA IMAGEN COMPLETA */
+  max-width: 85%;
+  max-height: 85%;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, .15);
+  transition: transform 0.4s ease;
+}
+
+.slide img:hover {
+  transform: scale(1.05);
+}
+
+/* CAPTION MÁS GRANDE */
+.caption {
+  position: absolute;
+  left: 24px;
+  bottom: 24px;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 18px 24px;
+  border-radius: 16px;
+  backdrop-filter: blur(12px);
+  font-weight: 600;
+  border: 1px solid rgba(255,255,255,0.6);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  max-width: 70%;
+  text-align: left;
+  font-size: 1.3rem; /* MÁS GRANDE */
+  color: #1e293b;
+}
+
+.caption strong {
+  color: #dc2626;
+  font-size: 2.2rem; /* OFERTA MÁS GRANDE */
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 800;
+}
 
 .cbtn{ position:absolute; top:50%; transform:translateY(-50%); background:#ffffff; border:1px solid var(--border); color:#0f172a; width:44px; height:44px; border-radius:999px; cursor:pointer; box-shadow:var(--shadow); }
 .cbtn:hover{ background:#f8fafc }
@@ -116,3 +188,110 @@ a{ color:inherit }
   .prod-view{ grid-template-columns: 1fr; }
   .slide{ height:260px }
 }
+/* === CARRUSEL AUTOMÁTICO DE 6 OFERTAS === */
+#carousel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  margin: 16px 0;
+  background: linear-gradient(180deg, #f1f5ff, #eaf2ff);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+#slides {
+  display: flex;
+  width: 600%;
+  transition: transform 0.6s ease;
+}
+
+.slide {
+  min-width: 100%;
+  height: 320px;
+  position: relative;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.92);
+}
+
+.caption {
+  position: absolute;
+  left: 24px;
+  bottom: 20px;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 14px 20px;
+  border-radius: 16px;
+  backdrop-filter: blur(12px);
+  font-weight: 600;
+  border: 1px solid rgba(255,255,255,0.6);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  max-width: 70%;
+  text-align: left;
+  font-size: 1.1rem;
+  color: #1e293b;
+}
+
+.caption strong {
+  color: #dc2626;
+  font-size: 1.6rem;
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 800;
+}
+
+.cbtn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,0.9);
+  border: 1px solid var(--border);
+  color: #0f172a;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+  font-size: 1.2rem;
+  z-index: 10;
+  transition: all 0.3s;
+}
+
+.cbtn:hover { background: white; transform: translateY(-50%) scale(1.1); }
+.cbtn.left { left: 10px; }
+.cbtn.right { right: 10px; }
+
+#dots {
+  position: absolute;
+  bottom: 12px;
+  left: 0; right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  z-index: 10;
+}
+
+#dots button {
+  width: 11px; height: 11px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: #e5f0ff;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+#dots button.active {
+  background: var(--accent);
+  border-color: transparent;
+  transform: scale(1.3);
+}
+.card,
+.prod-card,
+.sim-item {
+  border-color: rgba(245, 99, 0, .30) !important;
+}
+

@@ -81,48 +81,47 @@
   // Inicial
   render();
 
-  // ====== Carrusel de Ofertas (6 imágenes) ======
-  const ofertas = window.PRODUCTOS.filter(p=>p.oferta).slice(0,6);
-  const slides = byId('ofertasSlides');
-  const dots = byId('ofertasDots');
-  const prev = byId('prevOf');
-  const next = byId('nextOf');
-  let idx = 0, timer = null;
-
-  function buildCarousel(){
-    slides.innerHTML = '';
-    dots.innerHTML = '';
-    ofertas.forEach((p,i)=>{
-      const s = document.createElement('div');
-      s.className = 'slide';
-      s.innerHTML = `
-        <img src="${p.img}" alt="Oferta: ${p.nombre}" onerror="this.src=FALLBACK_SVG">
-        <div class="caption">${p.nombre} · <strong>${money(p.precio)}</strong></div>
-      `;
-      slides.appendChild(s);
-
-      const d = document.createElement('button');
-      d.className = i===0 ? 'active' : '';
-      d.addEventListener('click', ()=> goTo(i));
-      dots.appendChild(d);
-    });
-    goTo(0);
-    startAuto();
-  }
-
-  function goTo(i){
-    idx = (i+ofertas.length)%ofertas.length;
-    slides.style.transform = `translateX(-${idx*100}%)`;
-    [...dots.children].forEach((d,j)=> d.classList.toggle('active', j===idx));
-    resetAuto();
-  }
-  function nextSlide(){ goTo(idx+1) }
-  function prevSlide(){ goTo(idx-1) }
-  function startAuto(){ timer = setInterval(nextSlide, 4200) }
-  function resetAuto(){ if(timer){ clearInterval(timer); startAuto(); } }
-
-  prev?.addEventListener('click', prevSlide);
-  next?.addEventListener('click', nextSlide);
-
-  buildCarousel();
 })();
+// ====== CARRUSEL AUTOMÁTICO - 6 OFERTAS .JPG (SIN TEXTO) ======
+const slides = byId('ofertasSlides');
+const dots = byId('ofertasDots');
+const prev = byId('prevOf');
+const next = byId('nextOf');
+let idx = 0;
+let timer = null;
+
+// Crear 6 puntos
+function buildDots() {
+  dots.innerHTML = '';
+  for (let i = 0; i < 6; i++) {
+    const d = document.createElement('button');
+    d.className = i === 0 ? 'active' : '';
+    d.addEventListener('click', () => goTo(i));
+    dots.appendChild(d);
+  }
+}
+
+function goTo(i) {
+  idx = (i + 6) % 6;
+  slides.style.transform = `translateX(-${idx * 100}%)`;
+  [...dots.children].forEach((d, j) => d.classList.toggle('active', j === idx));
+  resetAuto();
+}
+
+function nextSlide() { goTo(idx + 1); }
+function prevSlide() { goTo(idx - 1); }
+function startAuto() { timer = setInterval(nextSlide, 4000); }
+function resetAuto() { clearInterval(timer); startAuto(); }
+
+// Eventos
+prev?.addEventListener('click', prevSlide);
+next?.addEventListener('click', nextSlide);
+
+// Pausar con hover
+const carousel = document.getElementById('carousel');
+carousel?.addEventListener('mouseenter', () => clearInterval(timer));
+carousel?.addEventListener('mouseleave', startAuto);
+
+// Iniciar
+buildDots();
+goTo(0); 
